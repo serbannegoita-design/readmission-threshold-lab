@@ -13,4 +13,8 @@ Numerical verification and browser checks are recorded here as they are complete
 - Chrome keyboard checks passed at 0%: 20,157 flags, all 2,216 readmissions caught, precision 11.0%.
 - Chrome keyboard checks passed at 100%: no flags, all 2,216 readmissions missed, precision displayed as N/A.
 - At 50%, the exhibit correctly showed two flags and no caught readmissions; the fixed evaluation table retained the validation-selected results.
-- Responsive layout and live WebGPU model answers remain to be verified. The chatbot needs a supported GPU/browser and network access to download model weights. The three assignment questions must be tested against the guide on the demo device. Source review alone does not establish that language-model answers are correct.
+- GitHub Pages deployment succeeded, and the public site loaded in Chrome.
+- The WebGPU model loaded successfully on this Chrome device. Its data-source answer correctly identified the UCI/UC Irvine repository.
+- The first baseline-comparison answer was vague and unsupported ("lower than expected"). It was not accepted as a correct result. The guide was shortened for inference, relevant factual evidence was emphasized, and conservative checks were added for the three assignment question categories. A failed check displays a clearly labeled guide excerpt instead of an unverified model answer.
+- GPU inference was moved to a dedicated worker with streaming; the experiment remained navigable while chat inference ran.
+- Responsive layout and the final baseline/external-dataset answer checks remain to be verified. The chatbot needs a supported GPU/browser and network access to download model weights. Source review alone does not establish that language-model answers are correct.
