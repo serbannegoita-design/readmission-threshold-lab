@@ -1,0 +1,297 @@
+{
+  "title": "Readmission Threshold Lab",
+  "authors": [
+    "Serban Negoita",
+    "Max Codex Kieffer"
+  ],
+  "source": "https://archive.ics.uci.edu/static/public/296/diabetes+130-us+hospitals+for+years+1999-2008.zip",
+  "source_sha256": "0689e7ec031237dc63031b938805c48377748761a3b26acab621567afa24df97",
+  "seed": 42,
+  "python": "3.14.7",
+  "numpy": "2.5.2",
+  "features": [
+    "time_in_hospital",
+    "num_lab_procedures",
+    "num_procedures",
+    "num_medications",
+    "number_outpatient",
+    "number_emergency",
+    "number_inpatient",
+    "number_diagnoses"
+  ],
+  "total_encounters": 101766,
+  "total_patients": 71518,
+  "splits": {
+    "train": {
+      "encounters": 61200,
+      "patients": 42910,
+      "positives": 6810,
+      "prevalence": 0.11127450980392156
+    },
+    "validation": {
+      "encounters": 20409,
+      "patients": 14304,
+      "positives": 2331,
+      "prevalence": 0.11421431721299427
+    },
+    "test": {
+      "encounters": 20157,
+      "patients": 14304,
+      "positives": 2216,
+      "prevalence": 0.10993699459244927
+    }
+  },
+  "architecture": [
+    8,
+    16,
+    8,
+    1
+  ],
+  "activation": "ReLU / ReLU / sigmoid",
+  "parameters": 289,
+  "optimizer": "Adam",
+  "learning_rate": 0.001,
+  "batch_size": 512,
+  "l2": 0.0001,
+  "max_epochs": 120,
+  "patience": 15,
+  "epochs_run": 35,
+  "selected_epoch": 20,
+  "selected_threshold": 0.12,
+  "selection": "Maximum validation F1 on thresholds 0.01\u20130.99; first (lowest) threshold wins ties.",
+  "test": {
+    "auroc": 0.6249507008230146,
+    "average_precision": 0.18594230922792387,
+    "log_loss": 0.33516623653147165,
+    "brier": 0.09524798446796925,
+    "tp": 957,
+    "fp": 4796,
+    "fn": 1259,
+    "tn": 13145,
+    "threshold": 0.12,
+    "sensitivity": 0.43185920577617326,
+    "specificity": 0.7326793378295524,
+    "precision": 0.16634799235181644,
+    "f1": 0.24018070021332663,
+    "accuracy": 0.6996080765987002,
+    "flagged": 5753,
+    "workload": 0.28540953514907974
+  },
+  "validation": {
+    "auroc": 0.6393595363890751,
+    "average_precision": 0.20076435039892476,
+    "log_loss": 0.341647794807453,
+    "brier": 0.09797488343420657,
+    "tp": 1084,
+    "fp": 4897,
+    "fn": 1247,
+    "tn": 13181,
+    "threshold": 0.12,
+    "sensitivity": 0.46503646503646506,
+    "specificity": 0.7291182652948335,
+    "precision": 0.18124059521819094,
+    "f1": 0.26082771896053897,
+    "accuracy": 0.6989563427899456,
+    "flagged": 5981,
+    "workload": 0.2930569846636288
+  },
+  "baseline": {
+    "auroc": 0.5,
+    "average_precision": 0.10993699459244927,
+    "log_loss": 0.3463926654515691,
+    "brier": 0.09785264075936996,
+    "tp": 0,
+    "fp": 0,
+    "fn": 2216,
+    "tn": 17941,
+    "threshold": 0.5,
+    "sensitivity": 0.0,
+    "specificity": 1.0,
+    "precision": null,
+    "f1": 0.0,
+    "accuracy": 0.8900630054075507,
+    "flagged": 0,
+    "workload": 0.0
+  },
+  "baseline_probability": 0.11127450980392156,
+  "history": [
+    {
+      "epoch": 1,
+      "training_loss": 0.34717069458890515,
+      "validation_loss": 0.3553770876258246
+    },
+    {
+      "epoch": 2,
+      "training_loss": 0.34193260897944233,
+      "validation_loss": 0.3488697515584155
+    },
+    {
+      "epoch": 3,
+      "training_loss": 0.3397702749542177,
+      "validation_loss": 0.34652776856840295
+    },
+    {
+      "epoch": 4,
+      "training_loss": 0.3385884976313741,
+      "validation_loss": 0.3451744128449177
+    },
+    {
+      "epoch": 5,
+      "training_loss": 0.33776514052555523,
+      "validation_loss": 0.34418933739195434
+    },
+    {
+      "epoch": 6,
+      "training_loss": 0.3372343105853417,
+      "validation_loss": 0.34358348317307574
+    },
+    {
+      "epoch": 7,
+      "training_loss": 0.3367981472410338,
+      "validation_loss": 0.3430206441600038
+    },
+    {
+      "epoch": 8,
+      "training_loss": 0.3365016029223645,
+      "validation_loss": 0.3427384284616061
+    },
+    {
+      "epoch": 9,
+      "training_loss": 0.336304893533727,
+      "validation_loss": 0.34248468007379546
+    },
+    {
+      "epoch": 10,
+      "training_loss": 0.3361292840548798,
+      "validation_loss": 0.34224013664200453
+    },
+    {
+      "epoch": 11,
+      "training_loss": 0.3360335738981338,
+      "validation_loss": 0.34227085011240105
+    },
+    {
+      "epoch": 12,
+      "training_loss": 0.33591566534275924,
+      "validation_loss": 0.3419098267786715
+    },
+    {
+      "epoch": 13,
+      "training_loss": 0.3358393068603623,
+      "validation_loss": 0.3418900466009721
+    },
+    {
+      "epoch": 14,
+      "training_loss": 0.33575773733761416,
+      "validation_loss": 0.34193514180935947
+    },
+    {
+      "epoch": 15,
+      "training_loss": 0.3356522326791451,
+      "validation_loss": 0.34189015941115564
+    },
+    {
+      "epoch": 16,
+      "training_loss": 0.3356408068751464,
+      "validation_loss": 0.3419057357236395
+    },
+    {
+      "epoch": 17,
+      "training_loss": 0.33555444404946944,
+      "validation_loss": 0.34189926415310923
+    },
+    {
+      "epoch": 18,
+      "training_loss": 0.3354825635541363,
+      "validation_loss": 0.34174240959870433
+    },
+    {
+      "epoch": 19,
+      "training_loss": 0.3354238945076704,
+      "validation_loss": 0.34176820968037275
+    },
+    {
+      "epoch": 20,
+      "training_loss": 0.3353967400797092,
+      "validation_loss": 0.341647794807453
+    },
+    {
+      "epoch": 21,
+      "training_loss": 0.3354227095777489,
+      "validation_loss": 0.34163946810193263
+    },
+    {
+      "epoch": 22,
+      "training_loss": 0.3353108545392736,
+      "validation_loss": 0.34181165635782274
+    },
+    {
+      "epoch": 23,
+      "training_loss": 0.3353874216368828,
+      "validation_loss": 0.34214522466046143
+    },
+    {
+      "epoch": 24,
+      "training_loss": 0.335351934571146,
+      "validation_loss": 0.34204268896958223
+    },
+    {
+      "epoch": 25,
+      "training_loss": 0.3351690209393839,
+      "validation_loss": 0.3416986278543138
+    },
+    {
+      "epoch": 26,
+      "training_loss": 0.33515469133454007,
+      "validation_loss": 0.34171629036376555
+    },
+    {
+      "epoch": 27,
+      "training_loss": 0.33510260829946026,
+      "validation_loss": 0.3418113943887403
+    },
+    {
+      "epoch": 28,
+      "training_loss": 0.3351275460417268,
+      "validation_loss": 0.341691605667001
+    },
+    {
+      "epoch": 29,
+      "training_loss": 0.3350522188716518,
+      "validation_loss": 0.34164284743783346
+    },
+    {
+      "epoch": 30,
+      "training_loss": 0.33501868070473134,
+      "validation_loss": 0.3417852058419208
+    },
+    {
+      "epoch": 31,
+      "training_loss": 0.3350311748080835,
+      "validation_loss": 0.3417113200885824
+    },
+    {
+      "epoch": 32,
+      "training_loss": 0.33495180683968906,
+      "validation_loss": 0.34181599527915096
+    },
+    {
+      "epoch": 33,
+      "training_loss": 0.33496559234188295,
+      "validation_loss": 0.34178877580648115
+    },
+    {
+      "epoch": 34,
+      "training_loss": 0.3349267080866194,
+      "validation_loss": 0.3418215602456336
+    },
+    {
+      "epoch": 35,
+      "training_loss": 0.33491479668252816,
+      "validation_loss": 0.3417139570239869
+    }
+  ],
+  "patient_overlap": 0,
+  "cohort": "All 101,766 encounters; no exclusions. Includes deaths and other discharge dispositions.",
+  "limitation": "Historical 1999\u20132008 data; eight numeric predictors; no external, temporal, subgroup or prospective validation. Repeated encounters within the test set are correlated. Readmissions outside the source systems may be unobserved. This is an educational exhibit, not a clinical decision tool."
+}
